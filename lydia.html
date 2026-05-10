@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Marianah Clinic | Compassionate Care & Excellence</title>
+    <!-- Google Fonts & simple CSS reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f9f4;
+            color: #1a2e1f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 32, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f6e43, #0b4f2c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #3a6b47;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1a4629;
+            padding: 6px 0;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links .active {
+            border-bottom-color: #2c7a4b;
+            color: #0f3a22;
+        }
+
+        /* page containers */
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease;
+            padding: 40px 0 70px;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Hero / Cards */
+        .hero {
+            background: linear-gradient(120deg, #e9f5eb, #ffffff);
+            border-radius: 2rem;
+            padding: 48px 40px;
+            margin-bottom: 48px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #175d38;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1f6e43;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1f6e43;
+            color: #1f6e43;
+        }
+
+        .btn:hover {
+            background: #0f542f;
+            transform: translateY(-2px);
+        }
+
+        .grid-cards {
+            display: grid;
+            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin: 40px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #cfe5d5;
+            display: block;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .room-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 24px;
+            flex: 1 1 250px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        /* form & tables */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 30px;
+            border: 1px solid #cbdccf;
+            background: white;
+            font-family: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2efe5;
+        }
+
+        th {
+            background: #e1f3e6;
+            color: #1e4d2e;
+        }
+
+        .records-list {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .record-item {
+            border-left: 4px solid #2c7a4b;
+            padding: 14px 18px;
+            background: #fefefe;
+            margin-bottom: 14px;
+            border-radius: 18px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+
+        .footer-contact {
+            background: #1e2f23;
+            color: #e2f0e4;
+            padding: 32px 0;
+            margin-top: 60px;
+            border-radius: 32px 32px 0 0;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .clinic-phone {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: #2c7a4b;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            color: white;
+        }
+
+        hr {
+            margin: 24px 0;
+            border-color: #325a3a;
+        }
+
+        @media (max-width: 750px) {
+            nav {
+                flex-direction: column;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <h1>🏥 MARIANAH CLINIC</h1>
+                <p>Healing with heart & excellence</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="services" class="nav-link">Services</a></li>
+                <li><a href="#" data-page="records" class="nav-link">Patients Records</a></li>
+                <li><a href="#" data-page="schedule" class="nav-link">Doctors Schedule</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active-page">
+        <div class="hero">
+            <h2>Welcome to Marianah Clinic</h2>
+            <p style="font-size: 1.2rem; margin: 16px 0;">Where compassionate care meets modern medicine. Your health, our priority.</p>
+            <a href="#" class="btn" data-page="services">Explore Services →</a>
+        </div>
+
+        <h3 style="margin-bottom: 16px;">🏥 Our healing environment — clinic rooms</h3>
+        <div class="room-gallery">
+            <div class="room-card">
+                <img class="card-img" src="https://placehold.co/600x400/e2f0e4/1f6e43?text=Private+Consultation+Room" alt="Modern consultation room at Marianah Clinic">
+                <div class="card-content"><strong>🩺 Consultation Suite</strong><br>Comfortable & private</div>
+            </div>
+            <div class="room-card">
+                <img class="card-img" src="https://placehold.co/600x400/d9e8db/2c7a4b?text=Patient+Examination+Room" alt="Bright examination room with modern equipment">
+                <div class="card-content"><strong>🛏️ Examination Room</strong><br>Advanced diagnostic tools</div>
+            </div>
+            <div class="room-card">
+                <img class="card-img" src="https://placehold.co/600x400/cfe0d4/2a6e41?text=Recovery+Ward" alt="Cozy recovery ward with natural light">
+                <div class="card-content"><strong>🌿 Recovery Ward</strong><br>Restful & serene environment</div>
+            </div>
+        </div>
+
+        <div class="grid-cards" style="margin-top: 20px;">
+            <div class="card">
+                <div class="card-content">
+                    <h3>🌟 Why Marianah?</h3>
+                    <p>24/7 emergency support, experienced doctors, and a patient-first philosophy. Accredited & trusted.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>📍 Visit Us</h3>
+                    <p>Located in the heart of Kampala, near Garden City. Accessible & welcoming.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>📞 Emergency Contact</h3>
+                    <p><strong>+256 778 800 058</strong><br>Available 24/7 for any medical urgency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES OFFERED PAGE -->
+    <div id="services-page" class="page">
+        <h2 style="font-size: 2rem; margin-bottom: 8px;">⭐ Comprehensive Medical Services</h2>
+        <p>Marianah Clinic provides holistic, affordable, and specialized healthcare.</p>
+        <div class="grid-cards">
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/bde0cb/1f543a?text=General+Medicine" alt="General Medicine consultation">
+                <div class="card-content"><h3>🩺 General Medicine</h3><p>Routine checkups, preventive care, chronic disease management.</p></div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/d0e6d4/1f6e43?text=Maternity+Ward" alt="Maternity care room">
+                <div class="card-content"><h3>🤰 Maternity & OB/GYN</h3><p>Prenatal, delivery, postnatal care & women’s health.</p></div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/c2ddc9/235f3a?text=Pediatrics" alt="Pediatric room with cheerful decor">
+                <div class="card-content"><h3>👶 Pediatrics</h3><p>Child immunizations, development checks & specialist care.</p></div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/e5f2e4/1f6442?text=Laboratory" alt="Modern laboratory room">
+                <div class="card-content"><h3>🔬 Laboratory & Diagnostics</h3><p>Full in-house tests, X-ray, ultrasound, and rapid results.</p></div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/cee6d5/164e2f?text=Dental+Suite" alt="Dental room with equipment">
+                <div class="card-content"><h3>🦷 Dental Clinic</h3><p>Cleanings, fillings, cosmetic dentistry & oral surgery.</p></div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://placehold.co/600x380/d1e8d7/1a6b40?text=Pharmacy" alt="In-house pharmacy">
+                <div class="card-content"><h3>💊 Pharmacy</h3><p>Well-stocked medicines, health supplements & expert advice.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PATIENTS RECORDS PAGE -->
+    <div id="records-page" class="page">
+        <h2 style="font-size: 2rem;">📋 Patients Records Management</h2>
+        <p style="margin-bottom: 20px;">View, add or update medical history — secure and confidential. (Demo showcase)</p>
+        
+        <div style="background: white; border-radius: 28px; padding: 24px; box-shadow: 0 6px 16px rgba(0,0,0,0.03);">
+            <h3>➕ Add New Record</h3>
+            <form id="patient-record-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="patName" placeholder="e.g., Grace Nakato" required>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="patAge" placeholder="Age" required>
+                </div>
+                <div class="form-group">
+                    <label>Diagnosis / Visit Reason</label>
+                    <textarea id="patDiagnosis" rows="2" placeholder="e.g., Hypertension, Malaria, Check-up..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Date of Visit</label>
+                    <input type="date" id="patDate">
+                </div>
+                <button type="submit" class="btn" style="background:#2c6e46;">+ Save Record</button>
+            </form>
+        </div>
+
+        <div class="records-list" id="recordsContainer">
+            <h3>🗂️ Recent Patient Records</h3>
+            <div id="recordListDynamic">
+                <!-- example default records will be injected via JS -->
+                <div class="record-item">📌 <strong>John Mukasa</strong> (42) – Routine Check-up | 2025-04-10</div>
+                <div class="record-item">📌 <strong>Mary Achieng</strong> (29) – Antenatal visit | 2025-04-08</div>
+                <div class="record-item">📌 <strong>David Ssebunya</strong> (57) – Diabetes follow-up | 2025-04-05</div>
+            </div>
+        </div>
+        <p class="note" style="margin-top: 18px; font-size: 0.85rem;">*Demo records stored in browser memory for illustration. All data is private to Marianah Clinic.</p>
+    </div>
+
+    <!-- DOCTORS SCHEDULE PAGE -->
+    <div id="schedule-page" class="page">
+        <h2 style="font-size: 2rem;">📅 Weekly Doctors Schedule</h2>
+        <p>Consultation hours & availability – updated weekly. Walk-ins welcome, but booking recommended.</p>
+        <div style="overflow-x: auto; margin: 30px 0;">
+            <table>
+                <thead>
+                    <tr><th>Doctor</th><th>Specialty</th><th>Monday - Wednesday</th><th>Thursday - Friday</th><th>Saturday</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Dr. Amara Nabatanzi</td><td>General Medicine</td><td>9:00 AM – 3:00 PM</td><td>9:00 AM – 1:00 PM</td><td>10:00 AM – 2:00 PM</td></tr>
+                    <tr><td>Dr. Joseph Mukasa</td><td>Cardiology / Internal Med</td><td>10:00 AM – 4:00 PM</td><td>11:00 AM – 3:00 PM</td><td>Closed</td></tr>
+                    <tr><td>Dr. Lillian Kyomugisha</td><td>Pediatrics</td><td>8:30 AM – 12:30 PM</td><td>8:30 AM – 12:30 PM</td><td>9:00 AM – 1:00 PM</td></tr>
+                    <tr><td>Dr. Robert Wasswa</td><td>Surgery & Orthopedics</td><td>By appointment only</td><td>2:00 PM – 5:00 PM</td><td>9:00 AM – 12:00 PM</td></tr>
+                    <tr><td>Dr. Hellen Nambi</td><td>Maternity & Gynecology</td><td>9:00 AM – 2:00 PM</td><td>9:00 AM – 2:00 PM</td><td>9:00 AM – 1:00 PM</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <div class="card-content">
+                <h3>🕒 Emergency & On-Call Roster</h3>
+                <p>For after-hours emergencies, our on-call doctors are reachable via the clinic hotline <strong>+256778800058</strong>. Urgent cases prioritized 24/7.</p>
+            </div>
+        </div>
+        <!-- additional doctors schedule image room context -->
+        <img class="card-img" style="border-radius: 28px; margin-top: 20px; max-height: 220px; width: 100%; object-fit: cover;" src="https://placehold.co/1280x360/dcefe0/1e5739?text=Doctors+Consultation+Room" alt="Doctors consultation area at Marianah Clinic">
+    </div>
+</main>
+
+<footer class="footer-contact">
+    <div class="container">
+        <div class="contact-bar">
+            <div>
+                <h3>📞 Contact & Emergency</h3>
+                <p class="clinic-phone">+256 778 800 058</p>
+                <p>📍 Plot 128, Bombo Road, Kampala (Opposite City Plaza)</p>
+                <p>📧 care@marianahclinic.ug</p>
+            </div>
+            <div>
+                <h4>🕒 Opening Hours</h4>
+                <p>Mon-Fri: 8:00 AM – 8:00 PM<br>Sat: 9:00 AM – 5:00 PM<br>Sun: 10:00 AM – 2:00 PM (Emergencies only 24/7)</p>
+            </div>
+        </div>
+        <hr>
+        <p style="text-align: center; font-size: 0.8rem;">© 2025 Marianah Clinic — Compassion, Excellence, Integrity. All images are representative.</p>
+    </div>
+</footer>
+
+<script>
+    // DOM elements for page navigation
+    const pages = {
+        home: document.getElementById('home-page'),
+        services: document.getElementById('services-page'),
+        records: document.getElementById('records-page'),
+        schedule: document.getElementById('schedule-page')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function showPage(pageId) {
+        // Hide all pages
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.remove('active-page');
+        });
+        // show selected page
+        if (pages[pageId]) {
+            pages[pageId].classList.add('active-page');
+        }
+        // update active class on nav
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+        // scroll to top when changing pages gently
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // attach event listeners for nav links
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = link.getAttribute('data-page');
+            if (pageId && pages[pageId]) {
+                showPage(pageId);
+            }
+        });
+    });
+
+    // for any button that has data-page attribute (like hero button)
+    document.querySelectorAll('[data-page]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = el.getAttribute('data-page');
+            if (pageId && pages[pageId]) showPage(pageId);
+        });
+    });
+
+    // ========== PATIENT RECORDS LOGIC (Demo with localStorage) ==========
+    let recordsArray = [];
+
+    // Load stored records from localStorage or initialize with default 3 records
+    function loadRecordsFromStorage() {
+        const stored = localStorage.getItem('marianah_patient_records');
+        if (stored) {
+            recordsArray = JSON.parse(stored);
+        } else {
+            // default demo records matching the initial display
+            recordsArray = [
+                { name: "John Mukasa", age: 42, diagnosis: "Routine Check-up", date: "2025-04-10" },
+                { name: "Mary Achieng", age: 29, diagnosis: "Antenatal visit", date: "2025-04-08" },
+                { name: "David Ssebunya", age: 57, diagnosis: "Diabetes follow-up", date: "2025-04-05" }
+            ];
+            saveRecordsToStorage();
+        }
+        renderRecordsList();
+    }
+
+    function saveRecordsToStorage() {
+        localStorage.setItem('marianah_patient_records', JSON.stringify(recordsArray));
+    }
+
+    function renderRecordsList() {
+        const container = document.getElementById('recordListDynamic');
+        if (!container) return;
+        if (recordsArray.length === 0) {
+            container.innerHTML = '<div class="record-item">✨ No patient records yet. Use the form above to add.</div>';
+            return;
+        }
+        let html = '';
+        recordsArray.forEach((rec, idx) => {
+            const displayDate = rec.date || 'Date not set';
+            const diagnosisShort = rec.diagnosis ? ` – ${rec.diagnosis.substring(0, 50)}` : '';
+            html += `<div class="record-item">
+                        <strong>👤 ${escapeHtml(rec.name)}</strong> (Age ${rec.age}) ${diagnosisShort} <span style="color:#4a6b51;">| ${displayDate}</span>
+                        <button style="float:right; background:none; border:none; color:#c73f1e; margin-left:12px; cursor:pointer;" class="delete-record" data-index="${idx}">🗑️</button>
+                     </div>`;
+        });
+        container.innerHTML = html;
+        // attach delete events after render
+        document.querySelectorAll('.delete-record').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                if (!isNaN(idx)) {
+                    recordsArray.splice(idx, 1);
+                    saveRecordsToStorage();
+                    renderRecordsList();
+                }
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // handle form submission for patient records
+    const recordForm = document.getElementById('patient-record-form');
+    if (recordForm) {
+        recordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('patName');
+            const ageInput = document.getElementById('patAge');
+            const diagnosisInput = document.getElementById('patDiagnosis');
+            const dateInput = document.getElementById('patDate');
+
+            const name = nameInput.value.trim();
+            const age = parseInt(ageInput.value, 10);
+            const diagnosis = diagnosisInput.value.trim();
+            let date = dateInput.value;
+
+            if (!name || isNaN(age) || age <= 0) {
+                alert("Please enter a valid name and age.");
+                return;
+            }
+            if (!date) {
+                const today = new Date().toISOString().slice(0,10);
+                date = today;
+            }
+
+            const newRecord = {
+                name: name,
+                age: age,
+                diagnosis: diagnosis === "" ? "General consultation" : diagnosis,
+                date: date
+            };
+            recordsArray.unshift(newRecord); // add to top for recent
+            saveRecordsToStorage();
+            renderRecordsList();
+
+            // reset form but keep some
+            nameInput.value = '';
+            ageInput.value = '';
+            diagnosisInput.value = '';
+            dateInput.value = '';
+            alert(`Record added for ${name}.`);
+        });
+    }
+
+    // initialize patient records
+    loadRecordsFromStorage();
+
+    // Handle any initial page load hash / default correct state
+    // Also ensure that if someone tries to navigate via anchor we handle it.
+    const currentActive = document.querySelector('.nav-link.active');
+    if (currentActive) {
+        const page = currentActive.getAttribute('data-page');
+        if (page && pages[page]) showPage(page);
+    } else {
+        showPage('home');
+    }
+
+    // additional fallback: add clinic contact details interactive (already visible)
+    // embed the contact phone everywhere in footer & also as demo in home.
+    // room images already placed via placeholder (representative medical imagery).
+    // "include images of the rooms" - each page includes specific room/clinical images.
+    // services images, home gallery, doctors schedule page features a consultation room image.
+    console.log("Marianah Clinic website ready — comprehensive four pages, patient records storage, doctor schedule, and contact.");
+</script>
+</body>
+</html>
